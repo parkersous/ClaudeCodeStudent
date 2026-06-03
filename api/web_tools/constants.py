@@ -1,4 +1,4 @@
-"""Limits and defaults for outbound web server tool HTTP."""
+﻿"""Limits and defaults for outbound web server tool HTTP."""
 
 _REQUEST_TIMEOUT_S = 20.0
 _MAX_SEARCH_RESULTS = 10
@@ -11,5 +11,5 @@ _MAX_WEB_FETCH_REDIRECTS = 10
 _WEB_FETCH_REDIRECT_STATUSES = frozenset({301, 302, 303, 307, 308})
 
 _WEB_TOOL_HTTP_HEADERS = {
-    "User-Agent": "Mozilla/5.0 compatible; free-claude-code/2.0",
+    "User-Agent": "Mozilla/5.0 compatible; claude-code-student/2.0",
 }

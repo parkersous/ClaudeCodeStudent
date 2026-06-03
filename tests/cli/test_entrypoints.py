@@ -1,4 +1,4 @@
-"""Tests for cli/entrypoints.py — fcc-init scaffolding logic."""
+﻿"""Tests for cli/entrypoints.py — ccs-init scaffolding logic."""
 
 import tomllib
 from pathlib import Path
@@ -26,7 +26,7 @@ def _run_init(tmp_home: Path) -> tuple[str, Path]:
     """Run init() with home directory redirected to tmp_home. Returns (printed output, env_file path)."""
     from cli.entrypoints import init
 
-    env_file = tmp_home / ".fcc" / ".env"
+    env_file = tmp_home / ".ccs" / ".env"
     printed: list[str] = []
 
     with (
@@ -61,8 +61,8 @@ def test_init_copies_template_content(tmp_path: Path) -> None:
 
 
 def test_init_migrates_home_checkout_env_before_template(tmp_path: Path) -> None:
-    """init() preserves users who kept config in ~/free-claude-code/.env."""
-    legacy_env = tmp_path / "free-claude-code" / ".env"
+    """init() preserves users who kept config in ~/claude-code-student/.env."""
+    legacy_env = tmp_path / "claude-code-student" / ".env"
     legacy_env.parent.mkdir(parents=True)
     legacy_env.write_text("MODEL=deepseek/deepseek-chat\n", encoding="utf-8")
 
@@ -73,8 +73,8 @@ def test_init_migrates_home_checkout_env_before_template(tmp_path: Path) -> None
 
 
 def test_init_migrates_legacy_xdg_env_before_template(tmp_path: Path) -> None:
-    """init() preserves users who kept config in ~/.config/free-claude-code/.env."""
-    legacy_env = tmp_path / ".config" / "free-claude-code" / ".env"
+    """init() preserves users who kept config in ~/.config/claude-code-student/.env."""
+    legacy_env = tmp_path / ".config" / "claude-code-student" / ".env"
     legacy_env.parent.mkdir(parents=True)
     legacy_env.write_text("MODEL=open_router/free-model\n", encoding="utf-8")
 
@@ -87,13 +87,13 @@ def test_init_migrates_legacy_xdg_env_before_template(tmp_path: Path) -> None:
 def test_legacy_env_migration_does_not_overwrite_managed_env(
     tmp_path: Path,
 ) -> None:
-    """Legacy migration never overwrites an existing ~/.fcc/.env."""
+    """Legacy migration never overwrites an existing ~/.ccs/.env."""
     from cli.entrypoints import _migrate_legacy_env_if_missing
 
-    managed_env = tmp_path / ".fcc" / ".env"
+    managed_env = tmp_path / ".ccs" / ".env"
     managed_env.parent.mkdir(parents=True)
     managed_env.write_text("MODEL=nvidia_nim/current\n", encoding="utf-8")
-    legacy_env = tmp_path / "free-claude-code" / ".env"
+    legacy_env = tmp_path / "claude-code-student" / ".env"
     legacy_env.parent.mkdir(parents=True)
     legacy_env.write_text("MODEL=deepseek/legacy\n", encoding="utf-8")
 
@@ -116,8 +116,8 @@ def test_env_template_loader_uses_root_template_in_source_checkout() -> None:
 
 
 def test_init_creates_parent_directories(tmp_path: Path) -> None:
-    """init() creates ~/.fcc/ even if it doesn't exist."""
-    config_dir = tmp_path / ".fcc"
+    """init() creates ~/.ccs/ even if it doesn't exist."""
+    config_dir = tmp_path / ".ccs"
     assert not config_dir.exists()
 
     _run_init(tmp_path)
@@ -130,7 +130,7 @@ def test_init_skips_if_env_already_exists(tmp_path: Path) -> None:
     # Create it first
     _run_init(tmp_path)
 
-    env_file = tmp_path / ".fcc" / ".env"
+    env_file = tmp_path / ".ccs" / ".env"
     env_file.write_text("existing content", encoding="utf-8")
 
     output, _ = _run_init(tmp_path)
@@ -140,10 +140,10 @@ def test_init_skips_if_env_already_exists(tmp_path: Path) -> None:
 
 
 def test_init_prints_next_step_hint(tmp_path: Path) -> None:
-    """init() tells the user to run fcc-server after editing .env."""
+    """init() tells the user to run ccs-server after editing .env."""
     output, _ = _run_init(tmp_path)
 
-    assert "fcc-server" in output
+    assert "ccs-server" in output
 
 
 def test_cli_scripts_are_registered() -> None:
@@ -154,16 +154,16 @@ def test_cli_scripts_are_registered() -> None:
     )
 
     scripts = pyproject["project"]["scripts"]
-    assert scripts["fcc-server"] == "cli.entrypoints:serve"
-    assert scripts["free-claude-code"] == "cli.entrypoints:serve"
-    assert scripts["fcc-claude"] == "cli.entrypoints:launch_claude"
+    assert scripts["ccs-server"] == "cli.entrypoints:serve"
+    assert scripts["claude-code-student"] == "cli.entrypoints:serve"
+    assert scripts["ccs-claude"] == "cli.entrypoints:launch_claude"
 
 
 def test_schedule_open_admin_browser_opens_when_health_ready(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Opening /admin runs after /health preflight succeeds."""
-    monkeypatch.delenv("FCC_OPEN_BROWSER", raising=False)
+    monkeypatch.delenv("CCS_OPEN_BROWSER", raising=False)
     from api.admin_urls import local_admin_url
     from cli import entrypoints
 
@@ -196,7 +196,7 @@ def test_schedule_open_admin_browser_opens_when_health_ready(
 def test_schedule_open_admin_browser_skips_when_disabled(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("FCC_OPEN_BROWSER", "0")
+    monkeypatch.setenv("CCS_OPEN_BROWSER", "0")
     from cli import entrypoints
 
     settings = _launcher_settings()
@@ -246,7 +246,7 @@ def test_serve_supervisor_restarts_when_app_requests_restart() -> None:
 def test_serve_migrates_legacy_env_before_loading_settings(tmp_path: Path) -> None:
     from cli import entrypoints
 
-    legacy_env = tmp_path / "free-claude-code" / ".env"
+    legacy_env = tmp_path / "claude-code-student" / ".env"
     legacy_env.parent.mkdir(parents=True)
     legacy_env.write_text("MODEL=deepseek/deepseek-chat\n", encoding="utf-8")
     settings = _launcher_settings()
@@ -261,7 +261,7 @@ def test_serve_migrates_legacy_env_before_loading_settings(tmp_path: Path) -> No
     ):
         entrypoints.serve()
 
-    assert (tmp_path / ".fcc" / ".env").read_text("utf-8") == (
+    assert (tmp_path / ".ccs" / ".env").read_text("utf-8") == (
         "MODEL=deepseek/deepseek-chat\n"
     )
     get_settings.assert_called_once_with()
@@ -427,4 +427,4 @@ def test_launch_claude_unreachable_proxy_exits_with_hint(
     run.assert_not_called()
     captured = capsys.readouterr()
     assert "http://127.0.0.1:9393" in captured.err
-    assert "fcc-server" in captured.err
+    assert "ccs-server" in captured.err

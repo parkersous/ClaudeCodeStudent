@@ -1,7 +1,7 @@
-#!/bin/sh
+﻿#!/bin/sh
 set -eu
 
-REPO_GIT_URL="git+https://github.com/Alishahryar1/free-claude-code.git"
+REPO_GIT_URL="git+https://github.com/parkersous/ClaudeCodeStudent.git"
 PYTHON_VERSION="3.14.0"
 MIN_UV_VERSION="0.11.0"
 UV_INSTALL_URL="https://astral.sh/uv/install.sh"
@@ -16,7 +16,7 @@ show_usage() {
     cat <<'USAGE'
 Usage: install.sh [options]
 
-Installs Claude Code if missing, installs or updates uv, Python 3.14.0, and Free Claude Code.
+Installs Claude Code if missing, installs or updates uv, Python 3.14.0, and ClaudeCodeStudent.
 
 Options:
   --voice-nim              Install NVIDIA NIM voice transcription support.
@@ -292,17 +292,17 @@ package_spec() {
     fi
 
     if [ "$include_nim" -eq 1 ] && [ "$include_local" -eq 1 ]; then
-        printf 'free-claude-code[voice,voice_local] @ %s' "$REPO_GIT_URL"
+        printf 'claude-code-student[voice,voice_local] @ %s' "$REPO_GIT_URL"
     elif [ "$include_nim" -eq 1 ]; then
-        printf 'free-claude-code[voice] @ %s' "$REPO_GIT_URL"
+        printf 'claude-code-student[voice] @ %s' "$REPO_GIT_URL"
     elif [ "$include_local" -eq 1 ]; then
-        printf 'free-claude-code[voice_local] @ %s' "$REPO_GIT_URL"
+        printf 'claude-code-student[voice_local] @ %s' "$REPO_GIT_URL"
     else
         printf '%s' "$REPO_GIT_URL"
     fi
 }
 
-install_free_claude_code() {
+install_claude_code_student() {
     spec=$(package_spec)
 
     if [ -n "$torch_backend" ]; then
@@ -324,7 +324,7 @@ install_or_update_uv
 step "Installing Python $PYTHON_VERSION"
 run uv python install "$PYTHON_VERSION"
 
-step "Installing or updating Free Claude Code"
-install_free_claude_code
+step "Installing or updating ClaudeCodeStudent"
+install_claude_code_student
 
-printf '\nFree Claude Code is installed. Start the proxy with: fcc-server\n'
+printf '\nClaudeCodeStudent is installed. Start the proxy with: ccs-server\n'

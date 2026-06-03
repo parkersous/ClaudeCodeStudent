@@ -1,4 +1,4 @@
-"""Provider-specific exception mapping and user-visible diagnostics."""
+﻿"""Provider-specific exception mapping and user-visible diagnostics."""
 
 import json
 from dataclasses import dataclass
@@ -18,8 +18,8 @@ from providers.exceptions import (
 )
 from providers.rate_limit import GlobalRateLimiter
 
-_BODY_ATTR = "_fcc_provider_error_body"
-_BODY_TRUNCATED_ATTR = "_fcc_provider_error_body_truncated"
+_BODY_ATTR = "_CCS_provider_error_body"
+_BODY_TRUNCATED_ATTR = "_CCS_provider_error_body_truncated"
 
 
 @dataclass(frozen=True)

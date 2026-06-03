@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from typing import Any
 
@@ -60,7 +60,7 @@ def test_count_tokens_accepts_thinking_tools_and_results(
                     {
                         "type": "tool_result",
                         "tool_use_id": "toolu_smoke",
-                        "content": "Free Claude Code",
+                        "content": "ClaudeCodeStudent",
                     }
                 ],
             },

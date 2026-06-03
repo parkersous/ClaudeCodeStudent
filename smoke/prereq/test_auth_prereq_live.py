@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from pathlib import Path
 
@@ -22,7 +22,7 @@ def test_auth_token_is_enforced_for_all_supported_header_shapes(
         smoke_config,
         env_overrides={
             "ANTHROPIC_AUTH_TOKEN": token,
-            "FCC_ENV_FILE": str(env_file),
+            "CCS_ENV_FILE": str(env_file),
             "MESSAGING_PLATFORM": "none",
         },
         name="auth",

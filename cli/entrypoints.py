@@ -1,4 +1,4 @@
-"""CLI entry points for the installed package."""
+﻿"""CLI entry points for the installed package."""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def _load_env_template() -> str:
 
 
 def serve() -> None:
-    """Start the FastAPI server (registered as `fcc-server` script)."""
+    """Start the FastAPI server (registered as `ccs-server` script)."""
     opened_admin_browser = False
     try:
         try:
@@ -68,9 +68,9 @@ def serve() -> None:
 
 
 def _admin_browser_open_enabled() -> bool:
-    """Whether to open /admin when the server becomes reachable (FCC_OPEN_BROWSER)."""
+    """Whether to open /admin when the server becomes reachable (CCS_OPEN_BROWSER)."""
 
-    raw = os.environ.get("FCC_OPEN_BROWSER", "true").strip().lower()
+    raw = os.environ.get("CCS_OPEN_BROWSER", "true").strip().lower()
     return raw not in {"", "0", "false", "no"}
 
 
@@ -127,7 +127,7 @@ def _run_supervised_server(settings: Settings, *, open_admin_browser: bool) -> b
 
 
 def init() -> None:
-    """Scaffold config at ~/.fcc/.env (registered as `fcc-init`)."""
+    """Scaffold config at ~/.ccs/.env (registered as `ccs-init`)."""
     config_dir = config_dir_path()
     env_file = managed_env_path()
 
@@ -135,7 +135,7 @@ def init() -> None:
     if migrated_from is not None:
         print(f"Config migrated from {migrated_from} to {env_file}")
         print(
-            "Edit it to set your API keys and model preferences, then run: fcc-server"
+            "Edit it to set your API keys and model preferences, then run: ccs-server"
         )
         return
 
@@ -148,7 +148,7 @@ def init() -> None:
     template = _load_env_template()
     env_file.write_text(template, encoding="utf-8")
     print(f"Config created at {env_file}")
-    print("Edit it to set your API keys and model preferences, then run: fcc-server")
+    print("Edit it to set your API keys and model preferences, then run: ccs-server")
 
 
 def _migrate_legacy_env_if_missing() -> Path | None:
@@ -158,7 +158,7 @@ def _migrate_legacy_env_if_missing() -> Path | None:
     if env_file.exists():
         return None
 
-    # TODO: Remove after the ~/.fcc/.env migration has had a release cycle.
+    # TODO: Remove after the ~/.ccs/.env migration has had a release cycle.
     for legacy_env in legacy_env_paths():
         if not legacy_env.is_file():
             continue
@@ -209,16 +209,16 @@ def _preflight_proxy(proxy_root_url: str) -> str | None:
 
 
 def launch_claude(argv: Sequence[str] | None = None) -> None:
-    """Launch Claude Code with Free Claude Code proxy environment variables."""
+    """Launch Claude Code with ClaudeCodeStudent proxy environment variables."""
 
     settings = get_settings()
     proxy_root_url = local_proxy_root_url(settings)
     if error := _preflight_proxy(proxy_root_url):
         print(
-            f"Free Claude Code proxy is not reachable at {proxy_root_url}: {error}",
+            f"ClaudeCodeStudent proxy is not reachable at {proxy_root_url}: {error}",
             file=sys.stderr,
         )
-        print("Start it in another terminal with: fcc-server", file=sys.stderr)
+        print("Start it in another terminal with: ccs-server", file=sys.stderr)
         raise SystemExit(1)
 
     args = list(sys.argv[1:] if argv is None else argv)
